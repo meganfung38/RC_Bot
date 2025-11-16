@@ -1,0 +1,187 @@
+Building a RingCentral Bot 
+
+A RingCentral Team Messaging bot provides a conversational interface for performing common tasks. In this guide, you will learn how to build a simple ping-pong bot from scratch, giving you a closer look at the bot design pattern.
+
+This tutorial is in JS.
+
+
+Step 1. Start ngrok
+
+Bot servers must be accessible over the open Internet to allow RingCentral to send them messages. When developing a bot locally a tunneling tool like ngrok is useful.
+
+Launch ngrok by running the following command:
+$ ngrok http 3000
+
+Make note of your https forwarding URL, we will use that shortly when creating your config file.
+
+
+Step 2. Create a bot application
+
+With a proxy running, we now have all the information we need to create an app in the RingCentral Developer Console. This can be done quickly by clicking the "Create Bot App".
+
+Set your OAuth redirect URL
+Before you create your bot app, you will need to set the OAuth redirect URL. Into that URL enter in the ngrok URL from above, with /oauth appended to the end. For example:
+https://77c83694.ngrok.io/oauth
+
+This URL will be invoked whenever your bot is installed, and will be the means by which you obtain an access token for the account of the user performing the installation.
+
+
+Step 3. Clone and setup the sample application
+To help you get started, we have a sample bot application that stubs out much of what you will need to create. Clone this Github repository.
+
+Next, let's setup the environment and configuration of the bot. Copy the contents of env.template to .env.
+$cp env-template .env
+
+Edit the .env you just created and enter in the values for RINGCENTRAL_CLIENT_ID and RINGCENTRAL_CLIENT_SECRET that you received when you created the bot in the RingCentral Developer Console above. Then, set RINGCENTRAL_OAUTH_REDIRECT_URI to your ngrok server URL. It would look something like this:
+# .env file for the RingCentral Bot Walkthrough
+RINGCENTRAL_CLIENT_ID=nrLCG6S9TH2MYSarxxxxxx
+RINGCENTRAL_CLIENT_SECRET=ZPEpgGuPRlidSANQp1trcgHVfBvfBuTIScaZXoxxxxxx
+RINGCENTRAL_SERVER_URL=https://platform.ringcentral.com
+
+RINGCENTRAL_OAUTH_REDIRECT_URI=https://80c2-xx-yyy-201-33.ngrok.io/oauth
+WEBHOOKS_DELIVERY_ADDRESS=https://80c2-xx-yyy-201-33.ngrok.io/webhook-callback
+PORT=3000
+
+Finally, launch your server.
+npm start private
+
+
+Step 4. Add the bot to your RingCentral account
+
+Return to the Developer Console and navigate to the dashboard for the app you recently created. Click on the "Install" found under the Credentials section.
+
+This will install the bot into your account. The RingCentral bot installation process first creates a special virtual user within your account, a.k.a. a "bot extension." Then RingCentral will attempt to generate an access token for this bot extension.
+If the bot app is a private app, the access token will be generated and sent to the bot server via an HTTP POST request to the specified OAuth redirect URI.
+
+Both private and public bots will need the access token to subscribe to Team Messaging event notifications, and also to call the Team Messaging API to post messages.
+
+The access token ultimately obtained through the above process is a permanent access token. This means you do not need to worry about refreshing the token after it has been issued. It is the developer's responsibility to manage and persist the access token.
+
+Code Walkthrough: bot authorization 
+// Handle authentication for a private bot
+//
+// When a private bot is installed, RingCentral sends an access token to the bot
+// via an HTTP POST request through the specified redirect url. When the bot receives
+// the access token, it can use the token to post messages to bot users.
+//
+// In this tutorial, we store the access token in a file so that we can reuse it
+// every time we terminate and restart the bot.
+
+// If the access token is lost, you will need to remove and reinstall the bot in order
+// to obtain a new access token.
+
+// In a real production implementation, the acess token should be saved in a more secure
+// place and persistent so that it can be reliably re-used if the bot is restarted.
+app.post('/oauth', async function (req, res) {
+  console.log("Private bot being installed");
+  if (req.body.access_token) {
+    res.status(200).send('')
+    // Bot access token is almost permanent. Thus, there is no need for a refresh token!
+    // For calling RC Team Messaging API to post messages using the RingCentral JS SDK, we need
+    // to create a token object and set it to the SDK's platform instance.
+
+    // First, we get an empty token object from the platform instance, then we assign the
+    // access token, the token type and other fake values to satify the SDK's tokens syntax.
+    var tokenObj = platform.auth().data();
+    tokenObj.access_token = req.body.access_token;
+    tokenObj.token_type = "bearer"
+    tokenObj.expires_in = 100000000000;
+    tokenObj.refresh_token = 'xxx';
+    tokenObj.refresh_token_expires_in = 10000000000;
+
+    // Finally, we set the token object back to the platform instance and also save it to a file
+    // for reuse.
+    await platform.auth().setData(tokenObj);
+    console.log( "Save tokens to a local file for reuse" )
+    fs.writeFileSync( TOKEN_TEMP_FILE, JSON.stringify( tokenObj ) )
+
+    console.log("Bot installation done")
+    // The bot must subscribe for Team Messaging events notification so that it can receive messages
+    // and other important events notification from bot users and from RingCentral server.
+    subscribeToEvents()
+  }else{
+    res.status(401).end()
+  }
+});
+
+After getting an access token, the bot must subscribe to Team Messaging event notifications in order to receive messages and important events from users and from RingCentral servers.
+
+Code Walkthrough: subscribing to bot events
+Calling the function to subscribe to events: 
+ // The bot must subscribe for Team Messaging events notification so that it can receive messages
+// and other important events notification from bot users and from RingCentral server.
+subscribeToEvents()
+// Method to Subscribe for events notification.
+async function subscribeToEvents(){
+  console.log("Subscribing to posts and groups events")
+  var requestData = {
+    eventFilters: [
+      "/team-messaging/v1/posts", // Team Messaging (a.k.a Glip) events.
+      "/team-messaging/v1/chats", // Team Messaging (a.k.a Glip) events.
+      "/restapi/v1.0/account/~/extension/~", // Subscribe for this event to detect when a bot is uninstalled
+      "/restapi/v1.0/subscription/~?threshold=60&interval=15" // For subscription renewal
+    ],
+    deliveryMode: {
+      transportType: "WebHook",
+      address: process.env.WEBHOOK_DELIVERY_ADDRESS
+    },
+    expiresIn: 604799
+  };
+  try {
+    var resp = await platform.post('/restapi/v1.0/subscription', requestData)
+    var jsonObj = await resp.json()
+    console.log('Team Messaging events notifications subscribed successfully.');
+    // Save the subscription id to a file so that we can check its status every time the
+    // bot is restarted.
+    fs.writeFileSync( SUBSCRIPTION_ID_TEMP_FILE, jsonObj.id )
+    console.log('Your bot is ready for conversations ...');
+  }catch (e) {
+    console.error('Team Messaging events notifications subscription failed. ', e);
+    throw e;
+  }
+}
+
+
+Step 5. Send your first message to the bot
+
+Now, login to the RingCentral app using your user credentials and start a chat with the bot you installed.
+
+Then, within the chat you just created, type 'ping' and send it to the bot.
+You will notice that the bot responds 'pong' to your message.
+
+Code Walkthrough: sending and recieving bot messages
+// Callback method received after subscribing to webhook. This method handles webhook
+// notifications and will be invoked when a user sends a message to your bot, and when
+// the bot is added to/removed from a group or a team etc.
+app.post('/webhook-callback', async function (req, res) {
+
+
+  } else if (req.body.body.eventType == "PostAdded") {
+    var body = req.body.body
+    console.log("Received user's message: " + body.text);
+    console.log(req.body)
+    if (req.body.ownerId == body.creatorId) {
+      console.log("Ignoring message posted by bot.");
+    } else if (body.text == "ping") {
+      send_message( body.groupId, "pong" )
+    // Add more bot commands here by training your bot to respond to different keywords
+    // } else if (req.body.body.text == "some keyword") {
+    //   send_message( body.groupId, "reply message" )
+    } else if (body.text == "hello") {
+
+
+});
+
+
+// Post a message to a chat
+async function send_message( groupId, message ) {
+    console.log("Posting response to group: " + groupId);
+    try {
+      await platform.post(`/team-messaging/v1/chats/${groupId}/posts`, {
+         "text": message
+       })
+    }catch(e) {
+        console.log(e)
+    }
+}
+

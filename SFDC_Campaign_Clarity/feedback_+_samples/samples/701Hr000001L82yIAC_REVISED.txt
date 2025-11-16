@@ -1,0 +1,71 @@
+SFDC Campaign Clarity - Single Campaign Analysis
+============================================================
+
+Campaign ID: 701Hr000001L82yIAC
+Campaign Name: SMB_RingEX_Nurture_Campaign_Attributable
+Channel: Email
+Type: None
+Processing Mode: AI Generated
+Generated: 2025-08-12 12:27:17
+
+ENRICHED CONTEXT:
+------------------------------
+Campaign: SMB_RingEX_Nurture_Campaign_Attributable
+Engagement method: Email (Marketo Email outreach - may be cold or based on previous engagement, varying intent levels)
+Secondary channel: Nurture (Multi-touch email nurture sequence)
+Target customer profile program classification: Integrated Campaigns + ABM (Account-based marketing - targeted approach for specific high-value accounts)
+Target customer profile and strategy: RingEX SMB Acquisition (Targeting small business (1-499 employees) - faster sales cycle, price sensitive)
+Lead source context: RC Internal (Internal RingCentral campaign)
+Company size segment: SMB (20-99 employees - growing company, scalability important)
+Campaign description: To catch all non form fill leads that MQL from the SMB ringEX nurture campaign.
+Campaign title: SMB_RingEX_Nurture_Campaign_Attributable
+Target geographic market for campaign: US
+Attribution tracking: Can clearly track that a lead came from this specific campaign (clear cause + effect)
+Concise sales focused campaign summary: To catch all non form fill leads that MQL from the SMB ringEX nurture campaign.
+Business Marketing ID: DGSMBREXNRNFF (Demand Gen Small Business Email (EE Size: <= 99) RingEX Content Nurture Email Send Non Form Fills - Campaigns for Click Scoring)
+
+AI SALES DESCRIPTION:
+------------------------------
+• [Engagement]: Prospects engaged via Marketo email outreach, varying intent levels.
+• [Intent/Interest]: Engaged due to SMB RingEX nurture campaign interest.
+• [Next Steps]: Follow up with tailored SMB acquisition pitch, highlighting scalability benefits.
+• [Outreach Sequence]: [REX SMB Nurture 2025 Outreach](https://web.outreach.io/sequences/4752/overview)
+
+AI SYSTEM PROMPT USED:
+------------------------------
+You are generating a campaign description for a sales rep. Use the provided Salesforce campaign metadata to infer campaign purpose, prospect behavior, and recommended rep follow-up. CRITICAL FORMATTING: Output exactly 3 lines, each starting with '• ' (bullet + space) followed by the EXACT category label (enclosed in []), then a colon, then your description.
+CRITICAL LENGTH: Each bullet should be 100-160 characters.Total response MUST BE UNDER 400 characters.
+DO NOT use dashes (-), asterisks (*), bold formatting (**), numbers, or any other bullet style.
+NEVER use colons (:) or dashes (-) anywhere in your descriptions - only the single colon after the category label is allowed.
+DO NOT REPEAT raw metadata verbatim.
+DO NOT REPEAT the campaign name.
+Always mention the product interest if it's available.
+Be extremely concise - every word must add value.
+Write with the goal of helping a sales rep understand the prospect's mindset and how to follow up.
+Example format: • [Source]: Selected from high-intent prospect database targeting US market.
+If a third-party vendor, partner, or syndication platform is involved in the campaign, EXPLICITLY name them in the description. DO NOT USE vague phrases like “third-party sites.” Clear vendor identification improves sales rep understanding of lead context and credibility of the campaign source. The more specific the engagement details, the more actionable the output becomes. When possible, pull the exact asset name to enhance intent accuracy. This level of specificity helps reps prioritize follow-up and position the product more effectively.
+PRIORITIZE information from the Campaign description, Concise sales focused campaign summary, and Business Marketing ID fields. Your goal is to transform technical or unclear descriptions into clear, concise, and sales-ready summaries that highlight what the campaign represents. Ensure that all relevant content from these fields is thoughtfully incorporated and reflected in the final output.
+
+Answer these questions for a sales rep:
+• [Engagement]: What was the prospect doing when they engaged with this campaign?
+• [Intent/Interest]: Why did the prospect engage (their intent or product interest)?
+• [Next Steps]: What specific action(s) should the rep take now based on this engagement (e.g., how to follow up, what angle to take, or what kind of conversation to initiate)?
+Focus on the prospect's perspective and intent, not marketing terminology.
+
+
+IMPORTANT: If the campaign details mention any URLs or websites, preserve the domain name in your description.
+
+Campaign Information:
+Campaign: SMB_RingEX_Nurture_Campaign_Attributable
+Engagement method: Email (Marketo Email outreach - may be cold or based on previous engagement, varying intent levels)
+Secondary channel: Nurture (Multi-touch email nurture sequence)
+Target customer profile program classification: Integrated Campaigns + ABM (Account-based marketing - targeted approach for specific high-value accounts)
+Target customer profile and strategy: RingEX SMB Acquisition (Targeting small business (1-499 employees) - faster sales cycle, price sensitive)
+Lead source context: RC Internal (Internal RingCentral campaign)
+Company size segment: SMB (20-99 employees - growing company, scalability important)
+Campaign description: To catch all non form fill leads that MQL from the SMB ringEX nurture campaign.
+Campaign title: SMB_RingEX_Nurture_Campaign_Attributable
+Target geographic market for campaign: US
+Attribution tracking: Can clearly track that a lead came from this specific campaign (clear cause + effect)
+Concise sales focused campaign summary: To catch all non form fill leads that MQL from the SMB ringEX nurture campaign.
+Business Marketing ID: DGSMBREXNRNFF (Demand Gen Small Business Email (EE Size: <= 99) RingEX Content Nurture Email Send Non Form Fills - Campaigns for Click Scoring)

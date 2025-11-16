@@ -1,0 +1,24 @@
+# Environment variables
+.env
+
+# Token storage files
+.private-bot-auth
+.private-bot-subscription
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# OS
+.DS_Store
+
+# Node.js dependencies (can be regenerated from package-lock.json)
+node_modules/
+

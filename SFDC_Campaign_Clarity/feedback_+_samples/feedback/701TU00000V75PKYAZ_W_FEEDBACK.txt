@@ -1,0 +1,82 @@
+SFDC Campaign Clarity - Single Campaign Analysis
+============================================================
+
+Campaign ID: 701TU00000V75PKYAZ
+Campaign Name: MAJ_LG_APPT_GREENLEADS_REX_TST_DG_FY25
+Channel: Appointment Setting
+Type: Meetings
+Processing Mode: AI Generated
+Generated: 2025-07-28 13:21:56
+
+ENRICHED CONTEXT:
+------------------------------
+Campaign: MAJ_LG_APPT_GREENLEADS_REX_TST_DG_FY25
+Engagement method: Appointment Setting (Pre-qualified by external SDR team - high-cost lead with scheduled meeting, expect prepared buyer)
+Product interest: RingEX (UCaaS/business phone system buyer - likely IT decision maker for unified communications)
+Secondary channel: Appointment Setting (Outsourced meeting booking service)
+Target customer profile program classification: Greenfield (Ongoing evergreen campaign - continous lead flow)
+Target customer profile and strategy: RingEX Upmarket Acquisition (Targeting Majors (500-4999) and Enterprise (5000+) for UCaaS - complex buying process)
+Campaign format: Meetings (Direct meeting campaign - focused on booking qualified conversations)
+Lead source context: GreenLeads
+Company size segment: Upmarket (500+ employees (includes Majors and Enterprise))
+Campaign description: This is Q2 Green Leads RCV Program. Green Leads meeting maker vendor will be providing meeting ready leads for MAJ BDRs from MAJ Greenfield account List. Additional Information will be sent over by the vendor together with the meeting invite.
+Campaign title: MAJ_LG_APPT_GREENLEADS_REX_TST_DG_FY25
+Target geographic market for campaign: US
+Attribution tracking: Can clearly track that a lead came from this specific campaign (clear cause + effect)
+Concise sales focused campaign summary: This is Q2 Green Leads RCV Program. Green Leads meeting maker vendor will be providing meeting ready leads for MAJ BDRs from MAJ Greenfield account List. Additional Information will be sent over by the vendor together with the mee...
+
+AI SALES DESCRIPTION:
+------------------------------
+• [Source]: Sourced from GreenLeads for MAJ BDRs targeting RingEX Upmarket buyers.
+• [Data Origin]: Targets Majors and Enterprise for RingEX UCaaS acquisitions. 
+• [Approach]: Utilize prepared buyer mindset, focus on IT decision makers, and leverage vendor-provided info for personalized outreach.
+
+FEEDBACK: 
+------------------------------
+- Source --> GOOD 
+- Data Origin --> INACCURATE
+   - does not target Enterprise segments 
+   - RingEX Upmarket Acquisition (TCP_Theme__c field value) needs field mapping revision
+   - Upmarket (Company_Size_Context field value) needs field mapping revision
+- Approach --> GOOD 
+- consider pivoting focus to next steps: 
+   - sales reps should know not to create additional leads
+   - sales reps should know that additional Information will be sent over by the vendor together with the meeting invite. (specified in description)
+
+AI SYSTEM PROMPT USED:
+------------------------------
+You are generating a campaign description for a sales rep. Use the provided Salesforce campaign metadata to infer campaign purpose, prospect behavior, and recommended rep follow-up. CRITICAL FORMATTING: Output exactly 3 lines, each starting with '• ' (bullet + space) followed by the EXACT category label (enclosed in []), then a colon, then your description.
+CRITICAL LENGTH: Each bullet must be 60-100 characters max. Total response under 300 characters.
+DO NOT use dashes (-), asterisks (*), bold formatting (**), numbers, or any other bullet style.
+NEVER use colons (:) or dashes (-) anywhere in your descriptions - only the single colon after the category label is allowed.
+DO NOT REPEAT raw metadata verbatim.
+DO NOT REPEAT the campaign name.
+Always mention the product interest if it's available.
+Be extremely concise - every word must add value.
+Write with the goal of helping a sales rep understand the prospect's mindset and how to follow up.
+Example format: • [Source]: Selected from high-intent prospect database targeting US market.
+
+Answer these questions for a sales rep:
+• [Source]: What was the sales sourcing method? Explain why this contact was selected for outreach. (include segment)
+• [Data Origin]: What is the prospect profile and qualification criteria that made them a target? (include vertical)
+• [Approach]: What are specific cold outreach tactics, timing, and personalization strategies a sales rep should take?
+Focus on the sales context and potential fit not prospect behavior (since they haven't engaged).
+
+
+IMPORTANT: If the campaign details mention any URLs or websites, preserve the domain name in your description.
+
+Campaign Information:
+Campaign: MAJ_LG_APPT_GREENLEADS_REX_TST_DG_FY25
+Engagement method: Appointment Setting (Pre-qualified by external SDR team - high-cost lead with scheduled meeting, expect prepared buyer)
+Product interest: RingEX (UCaaS/business phone system buyer - likely IT decision maker for unified communications)
+Secondary channel: Appointment Setting (Outsourced meeting booking service)
+Target customer profile program classification: Greenfield (Ongoing evergreen campaign - continous lead flow)
+Target customer profile and strategy: RingEX Upmarket Acquisition (Targeting Majors (500-4999) and Enterprise (5000+) for UCaaS - complex buying process)
+Campaign format: Meetings (Direct meeting campaign - focused on booking qualified conversations)
+Lead source context: GreenLeads
+Company size segment: Upmarket (500+ employees (includes Majors and Enterprise))
+Campaign description: This is Q2 Green Leads RCV Program. Green Leads meeting maker vendor will be providing meeting ready leads for MAJ BDRs from MAJ Greenfield account List. Additional Information will be sent over by the vendor together with the meeting invite.
+Campaign title: MAJ_LG_APPT_GREENLEADS_REX_TST_DG_FY25
+Target geographic market for campaign: US
+Attribution tracking: Can clearly track that a lead came from this specific campaign (clear cause + effect)
+Concise sales focused campaign summary: This is Q2 Green Leads RCV Program. Green Leads meeting maker vendor will be providing meeting ready leads for MAJ BDRs from MAJ Greenfield account List. Additional Information will be sent over by the vendor together with the mee...
